@@ -1,5 +1,7 @@
 # Exchange Admin Workbench
 
+Tired of looking up PowerShell syntax every time Exchange Online needs a fix? The Workbench puts 160 Exchange, Entra ID and SharePoint tasks behind simple forms and buttons, and shows every PowerShell command it runs in a live console, so nothing is hidden and you can export them as a script.
+
 A Windows console for Exchange Online and Microsoft 365 administration, for one company or many. The Workbench runs Exchange Online, Entra ID (Microsoft Graph) and SharePoint PowerShell in the background and shows each command and its result as it works. It does more than report: from the same screen you can fix what a report finds, with a clear note on whether each change can be undone.
 
 **160 tools in 7 sections** (including 36 reports you can export to Excel, PDF, Word or CSV), plus a Dashboard, Favorites, Service health, Cases, Tasks, and a database of 132 known errors with their fixes.
