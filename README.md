@@ -1,10 +1,8 @@
 # Exchange Admin Workbench
 
-Tired of looking up PowerShell syntax every time Exchange Online needs a fix? The Workbench puts 160 Exchange, Entra ID and SharePoint tasks behind simple forms and buttons, and shows every PowerShell command it runs in a live console, so nothing is hidden and you can export them as a script.
-
 A Windows console for Exchange Online and Microsoft 365 administration, for one company or many. The Workbench runs Exchange Online, Entra ID (Microsoft Graph) and SharePoint PowerShell in the background and shows each command and its result as it works. It does more than report: from the same screen you can fix what a report finds, with a clear note on whether each change can be undone.
 
-**160 tools in 7 sections** (including 36 reports you can export to Excel, PDF, Word or CSV), plus a Dashboard, Favorites, Service health, Cases, Tasks, and a database of 132 known errors with their fixes.
+**171 tools in 9 sections** (including 36 reports you can export to Excel, PDF, Word or CSV), plus a Dashboard, Favorites, Service health, Cases, Tasks, and a database of 132 known errors with their fixes.
 
 > 📥 **Download:** Grab the latest installer from the **[Releases](../../releases)** panel on the right.
 
@@ -17,7 +15,10 @@ A Windows console for Exchange Online and Microsoft 365 administration, for one 
 - 🔵 **Everyday Changes (can be undone):** Full Access, Send As, Send on Behalf, out-of-office, calendar sharing, aliases (see them first, then add or remove), group membership, address list, forwarding, convert to shared.
 - 🟠 **Advanced Fixes:** Archive Fix, Purge Wizard (for full Recoverable Items), litigation hold, retention, recover deleted email, mailbox quota, offboarding a leaver, wiping a lost phone.
 - 🔴 **Tenant-wide:** auto-expanding archiving, archives for everyone, deleted-item retention, external forwarding, auditing, block or allow senders, external sender tag, SMTP AUTH, POP/IMAP defaults, DKIM, outbound limits, calendar sharing.
-- 🟣 **Entra ID:** add users, reset passwords (random, set, or must-change), block sign-in, licenses, groups, MFA methods, Temporary Access Pass, sign-in log, guests, deleted users, and a one-pass compromised account response.
+- 🏢 **M365 Admin Center:** laid out like Microsoft's admin center: active users, contacts, guests, deleted users, teams & groups, shared mailboxes, licenses, domains and service health. Entries marked ↗ jump to the tool, and Back returns.
+- 👤 **User and group details:** double-click a user for their account, sign-ins, licenses, groups, roles and MFA methods, with buttons that open Authentication methods, Require MFA re-register, Reset password, Offboard and more with them filled in. Double-click a group or team to add or remove members and owners.
+- 🟪 **Teams Admin Center:** all teams, teams with no owner, members and owners, channels, teams a person is in, archive or unarchive, and create a team.
+- 🟣 **Entra ID Admin Center:** users and groups, add users, reset passwords (random, set, or must-change), block sign-in, licenses, groups, MFA methods, Temporary Access Pass, sign-in log, guests, deleted users, and a one-pass compromised account response.
 - 🟢 **SharePoint & OneDrive:** give a manager a leaver's OneDrive, site access and members, sharing, locks, storage, deleted sites.
 - 📧 **Email quarantine & Restricted entities:** release mail (and allow the sender), block senders, and unblock users Microsoft stopped from sending.
 - 🔁 **Licenses follow conversions:** converting to shared removes the license when it's safe; converting back asks which free license to use.
@@ -31,6 +32,7 @@ A Windows console for Exchange Online and Microsoft 365 administration, for one 
 - 🎭 **Live and Demo mode:** try everything on a fictional company first (changes stick, like a real tenant, and ↺ Reset demo starts it over), then switch to your real tenant in Settings.
 - 🕘 **Saved reports and Compare:** whole-tenant reports are kept (encrypted) with their date, even after closing or updating, and Compare shows what was added, removed or changed since the run before, exportable to Excel.
 - ⭐ **Favorites:** your most-used tools on one page, per account, with suggested starters, headings, drag to reorder, and saved inputs that open ready to run.
+- 🧹 **Reset everything / clean uninstall:** Settings › Reset everything (type RESET) starts over like a fresh install; the uninstaller asks whether to remove all your settings too (No, keep them for a reinstall, is the default). Installing over an existing version only updates the app.
 - 🚀 **Ready when it opens:** a splash screen shows progress while every section is prepared, so nothing hesitates once you start clicking.
 - 🩺 **Service health:** is it us or Microsoft? Open Microsoft 365 incidents and advisories for your tenant, a status-bar dot checked every 15 minutes, and links to the admin center and Microsoft's public status page.
 - ⏱️ **Tasks:** long reports show progress and run in the background while you keep working; Tasks lists what's running, what Microsoft is still doing, and every past task, including any stopped by closing the app.
@@ -39,7 +41,7 @@ A Windows console for Exchange Online and Microsoft 365 administration, for one 
 
 - Windows 10 or 11
 - Windows PowerShell 5.1 (built in) or PowerShell 7
-- The ExchangeOnlineManagement module (the Workbench installs it for you); Microsoft.Graph.Authentication and the SharePoint Online Management Shell for the Entra ID and SharePoint sections (installed when you first connect them)
+- The ExchangeOnlineManagement module (the Workbench installs it for you); Microsoft.Graph.Authentication and the SharePoint Online Management Shell for the admin centers and SharePoint (installed when you first connect them)
 - An Exchange administrator account, plus a Compliance administrator for retention policies, and User/License/SharePoint administrator roles for those sections
 
 ## License
