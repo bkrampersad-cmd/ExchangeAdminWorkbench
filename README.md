@@ -32,6 +32,7 @@ A Windows console for Exchange Online and Microsoft 365 administration, for one 
 - 🎭 **Live and Demo mode:** try everything on a fictional company first (changes stick, like a real tenant, and ↺ Reset demo starts it over), then switch to your real tenant in Settings.
 - 🕘 **Saved reports and Compare:** whole-tenant reports are kept (encrypted) with their date, even after closing or updating, and Compare shows what was added, removed or changed since the run before, exportable to Excel.
 - ⭐ **Favorites:** your most-used tools on one page, per account, with suggested starters, headings, drag to reorder, and saved inputs that open ready to run.
+- 🔄 **Check for updates:** one click in Settings finds a newer release on GitHub, downloads it and runs the installer.
 - 🧹 **Reset everything / clean uninstall:** Settings › Reset everything (type RESET) starts over like a fresh install; the uninstaller asks whether to remove all your settings too (No, keep them for a reinstall, is the default). Installing over an existing version only updates the app.
 - 🚀 **Ready when it opens:** a splash screen shows progress while every section is prepared, so nothing hesitates once you start clicking.
 - 🩺 **Service health:** is it us or Microsoft? Open Microsoft 365 incidents and advisories for your tenant, a status-bar dot checked every 15 minutes, and links to the admin center and Microsoft's public status page.
@@ -40,7 +41,7 @@ A Windows console for Exchange Online and Microsoft 365 administration, for one 
 ## Requirements
 
 - Windows 10 or 11
-- Windows PowerShell 5.1 (built in) or PowerShell 7
+- Windows PowerShell 5.1 (built in) or PowerShell 7: it uses the one on your PC, PowerShell 7 when installed (Settings › PowerShell shows which). SharePoint always uses 5.1.
 - The ExchangeOnlineManagement module (the Workbench installs it for you); Microsoft.Graph.Authentication and the SharePoint Online Management Shell for the admin centers and SharePoint (installed when you first connect them)
 - An Exchange administrator account, plus a Compliance administrator for retention policies, and User/License/SharePoint administrator roles for those sections
 

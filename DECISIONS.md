@@ -2,6 +2,32 @@
 
 Non-obvious calls, newest first, with the reasoning and alternatives considered.
 
+## 2026-12-10 – v1.7.0
+
+**Version moved to 1.7.0, not 1.6.1.** Kevin rebuilt "1.6.1" many times while testing fixes and asked to go up a level so the published installer can't be confused with a test build. It also has new features (Check for updates, sign-in window in front), which per the versioning rule means a minor bump anyway.
+
+**Check for updates reads the version from the installer file name.** Kevin's GitHub release reuses one tag (ExchangeAdminWorkbench) and replaces the asset, so the tag never changes. The API's release list is read without sign-in, and the highest `vX.Y.Z` in an .exe asset name wins (falling back to the release title or tag). Button only, no automatic check at start-up: Kevin asked for a button, and a start-up call to GitHub would add a network dependency to every launch.
+
+**The PS host protects its own state instead of running scripts in a child scope.** Scripts are dot-sourced so helper functions and module state stay loaded. Switching to a child scope would have fixed variable clobbering for good but risked breaking the Exchange/Graph helper preludes and connect state, which can't be tested outside a real tenant. So the host copies the request id/options to `$global:__Xd*` before running a script, Python rejects a reply without a valid id, and `tools/check_scripts.py` (run by the build) catches scripts that assign host variables.
+
+**Sign-in window: raise it from the Workbench, not from PowerShell.** Windows' foreground rules stop a background process (the hidden PowerShell or the account broker) from coming to the front. The Workbench is the foreground app, so it may raise another window. It raises each new sign-in window once and never again, so it can't fight the user. Silent sign-ins show no window, so nothing happens.
+
+## 2026-12-09 – v1.6.0
+
+**Reset everything wipes at the next start, like Reset demo.** Deleting files while the app runs races with the saves made on the way out (config, tasks, geometry). A flag file plus deletion in `main()` before anything loads can't be undone by a late save. It keeps the look and window keys (the skill's rule: a reset shouldn't make the window jump), the Demo folder (separate mode, has its own reset) and mode.json (so it doesn't ask Live or Demo again). Typed RESET plus the "I understand" tick matches the app's rule for things that can't be undone. The old settings-only reset stays as "Reset these settings".
+
+**Uninstall keeps data by default and asks.** A Yes/No message box (No = keep) after the files are removed, the same pattern as Family Vault's installer, which is known to work; a custom two-option form would read nicer but is untested Pascal. Upgrades never run the uninstaller, so "install on top only updates" already held; the question only appears on a real uninstall. Keep is the default and silent uninstalls keep, so scripted reinstalls never lose accounts. Remove all also deletes the 1.0.x ExoDeck folder, because `_migrate_old_data` would otherwise copy it back on the next install.
+
+**Link, don't move, for the M365 Admin Center.** Kevin asked to mirror the Microsoft admin center and maybe move tools into it. Moving would break Favorites, saved inputs, assistant targets and muscle memory in the existing sections. Instead the M365 list holds headings and entries; most are links (↗) that open the real tool in its section, and Back (already in the app) returns. Kevin agreed ("that's why we created a back button"). Active users and Active teams & groups are embedded copies so the section works on its own; stars, last-run times and Favorites map to the real tool via `real_key()`.
+
+**Teams via Graph only, common tasks only.** A full Teams admin center (policies, phone numbers, meeting settings) needs the MicrosoftTeams PowerShell module, another sign-in and another lane. Kevin said the common items are "fine enough", so the Teams section uses the existing Graph session with a few extra scopes (one consent prompt).
+
+**Detail windows jump to tools instead of duplicating them.** The user window's buttons open the existing tool with the person filled in (checks run straight away, changes still confirm), so there is one implementation of each change with its undo text and confirmation. Group membership is the exception: adding and removing in place is the point of the window, and it still confirms.
+
+**Group changes pick the right API.** Distribution lists and mail-enabled security groups can't be changed through Graph, so `group_change` uses Exchange cmdlets for them and Graph `$ref` for Microsoft 365 and security groups. Dynamic and on-premises-synced groups are shown read-only rather than failing.
+
+**Counts in one Graph $batch.** Member and owner counts for every group would be two calls per group; `Invoke-XdBatch` sends 20 requests per call.
+
 ## 2026-12-07 – v1.5.0
 
 **Save whole-tenant runs, two per report.** Kevin wants a report he ran two days ago and didn't export to still be there, and to see what changed. Saving only runs on the whole tenant (Reports, Mailboxes, Checks on everyone or with no person field) keeps it to the reports people come back to; one-person lookups are quick to rerun and would pile up. Two copies (latest + previous) is the minimum that makes Compare possible and keeps storage bounded; a new run drops the oldest. Rejected: a full history with a picker (more UI, more data at rest, little extra value); saving every tool run.
