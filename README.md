@@ -47,6 +47,8 @@ A Windows console for Exchange Online and Microsoft 365 administration, for one 
 
 ## License
 
-Free to use and share as unmodified copies. See [LICENSE.md](LICENSE.md) for the full terms (no modification, decompilation or reverse engineering, including with AI tools, and no charging for it, without permission).
+The source is published so admins can see exactly what the app does. It isn't open source; see [LICENSE.md](LICENSE.md).
+
+Free to use and share as unmodified copies. You may read the code, but not modify it, copy it into other projects, decompile the program (including with AI tools), or charge for it, without permission. Bug reports and suggestions are welcome as GitHub Issues; code contributions aren't accepted (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 © 2026 Beeran Rampersad. All rights reserved.
