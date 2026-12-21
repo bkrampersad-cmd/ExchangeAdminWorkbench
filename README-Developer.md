@@ -11,7 +11,7 @@ core/
   paths.py              resource dir (frozen or dev), %LOCALAPPDATA%\Exchange Admin Workbench data/log dirs
   storage.py            config (DEFAULT_CONFIG merge, atomic writes), account profiles, CaseStore
   secure.py             DPAPI password protection (ctypes, no pywin32)
-  security.py           tamper/decompilation check run first in main() (packaged exe only), license + notice to AI tools
+  security.py           tamper/decompilation check run first in main() (packaged exe only), license summary + notice to AI tools (source-available wording, 1.7.1)
   psworker.py           PSSession: one hidden powershell/pwsh process + line protocol
   exo.py                every PowerShell script Exchange Admin Workbench runs, parsing, verdict logic
   workflows.py          jobs (connect, check, scan, archive fix, purge steps, mailbox reports)
@@ -99,7 +99,8 @@ The UI thread never touches PowerShell. `Engine.submit(name, fn, ..., lane=)` qu
 - `logs\session-YYYY-MM-DD.log`: every command and its full output. The UI console trims outputs over 60 lines.
 - `logs\crash.log`: unhandled exceptions at startup.
 - `saved_reports\<account id>\`: the latest and previous run of each whole-tenant report (`<key>.current.wbr`, `<key>.previous.wbr`; plain header line + DPAPI-encrypted, compressed rows). Kept across updates; delete the folder to forget them.
-- **Sign-in window (1.7.0):** `core/winfocus.py` (ctypes: EnumWindows, Toolhelp32 process tree, SetWindowPos topmost toggle) raises Microsoft's sign-in window over the Workbench while `App.connecting` is non-empty.
+- **Back up and restore (1.8.0):** `core/settings_io.py` (build/write/read/open_payload/conflicts/apply) and `ui/backup.py` (Export and Import dialogs; Settings › Back up and restore, Live only). File: JSON `.wbsettings` with a plain `manifest` and a payload that is AES-256-GCM encrypted (key from PBKDF2-HMAC-SHA256, 600,000 rounds, random salt; `cryptography` package, added to requirements.txt) whenever the user sets a password; a password is required when saved passwords (DPAPI blobs, decrypted with `secure.unprotect` and re-protected on import) or saved reports (DPAPI-sealed .wbr, stored decrypted and re-sealed on import) are included. `NOT_SETTINGS` keeps window positions, caches and last-location out of the Settings part. Merge matches accounts by id, else admin UPN (+ tenant id when both have one); account ids from the file are mapped onto matching accounts for favorites, reports and cases. After import, `App.restart_app()` (shared with Reset everything).
+- **Sign-in window (1.7.0, widened in 1.7.1):** `core/winfocus.py` (ctypes: EnumWindows, Toolhelp32 process tree, SetWindowPos topmost toggle) raises Microsoft's sign-in window over the Workbench while `App.connecting` is non-empty. It raises each new window once if it comes from the connecting PowerShell (or its children), from a Windows account-broker process (`BROKER_EXES` or its children, whatever the title), or has a Microsoft sign-in title (`STRONG_TITLES`), and logs titled windows it skips. Microsoft.Graph.Authentication 2.34+ always signs in through WAM (`Set-MgGraphOption -DisableLoginByWAM` no longer has any effect), so the Entra window is always the broker's.
 - **Script checks (1.7.0):** `python tools\check_scripts.py` (also run by build_exe.bat; a problem stops the build). Demo mode never runs real PowerShell, so these bug classes only show on a real tenant: a script assigning the PS host's variables (`$__req`, `$__line`, `$__errors`, `$__text`, `$__data`, `$__ok`, `$__sb`, `$__objs`, `$__utf8`, `$global:__Xd*`; the host dot-sources every script), PowerShell 7-only syntax (most admins run Windows PowerShell 5.1), Graph change output not discarded, and running totals not reset (scripts share one session).
 - **Updates (1.7.0):** `core/updates.py` reads `api.github.com/repos/bkrampersad-cmd/ExchangeAdminWorkbench/releases` (no auth, 60/hour/IP). The release keeps one tag, so the version is parsed from the installer asset name (`Exchange Admin Workbench Setup vX.Y.Z.exe`; keep that naming), else from the release title or tag. Settings › Updates downloads the asset to %TEMP% (`.part` then rename), `os.startfile`s it and closes the app. `installer.iss` has `DirExistsWarning=no` so upgrades don't ask about the existing folder.
 - **Reset everything (Live, 1.6.0):** Settings › Reset everything → `App.reset_live()` (aware tick + typed RESET) → `paths.request_live_reset()` writes `live_reset.flag`, normal close/restart. At the next start `paths.apply_live_reset()` (`main()`, Live only) deletes everything in the root folder except `Demo\`, `mode.json` and the flags, and rewrites config.json with only `DEMO_RESET_KEEP`.
@@ -117,12 +118,12 @@ The UI thread never touches PowerShell. `Engine.submit(name, fn, ..., lane=)` qu
 
 - `python ExchangeAdminWorkbench.py --demo` (or `run_demo.bat`) runs every page against `DemoSession`, using its own data folder (`%LOCALAPPDATA%\Exchange Admin Workbench\Demo`) and a seeded "Contoso (demo)" account. Two Contoso users reproduce the original problem: Ben Carter at 131.6 GB and Maya Lopez at 113.7 GB. Maya's first Managed Folder Assistant call fails with 0x80040200, to exercise the GUID fallback.
 - In the build sandbox, the full GUI flow (connect → report → filters → detail → scan → check → archive fix → exclude → policy Success → purge → monitor → ready → cases → console/settings/help → light mode → close) was driven under Xvfb, with zero unexpected errors.
-- **Not verifiable in the sandbox:** real PowerShell, the real Microsoft sign-in window, DPAPI, the Windows mutex, PyInstaller and Inno Setup. Test these on Windows. HANDOFF.md has the checklist.
+- **Not verifiable in the sandbox:** real PowerShell, the real Microsoft sign-in window, DPAPI, the Windows mutex, PyInstaller and Inno Setup. Test these on Windows (the checklist is in HANDOFF.md, which is kept with the project and not published in the repository).
 
 ## Release checklist
 
 - Bump `APP_VERSION` / `VERSION_NAME` / `RELEASE_DATE` and add a `CHANGELOG` entry (newest first) in version.py.
-- Update the HANDOFF.md version history to match.
+- Update the HANDOFF.md version history to match (private project file, not in the repository).
 - `python tools/render_assets.py` (the About banner shows the version).
 - `build_exe.bat`, then `build_installer.bat`.
 - Check for British spellings before shipping (`colour`, `centre`, `grey`, `favourite`, `-ise`).
@@ -173,3 +174,7 @@ End-user entries (`known_errors_users.py`) have `"audience": "user"` and `"tools
 shows those as buttons; with no tools it offers Check the web (`assistant.web_query` strips emails, GUIDs, URLs, server and
 tenant names). Matching adds 40 points when the matched text contains an error code (bounce code, AADSTS, 0x..., CAA...),
 so codes beat generic words like "access denied".
+
+## License and contributions (1.7.1)
+
+The source is public on GitHub for viewing only (source-available, not open source): LICENSE.md Section 1 allows viewing, reading and keeping a copy, plus GitHub forks for viewing; Section 2 forbids modifying, building or running a modified version, copying code into other projects, decompiling the packaged exe and competing products. CONTRIBUTING.md: Issues welcome, pull requests not accepted (turn PRs off in the repository settings), and Issue content may be used freely. The same wording lives in three places: LICENSE.md, `core/security.py` (LICENSE_TEXT and NOTICE_TO_AI_TOOLS, shown in Help › About › License information) and the README License section. Change all three together.

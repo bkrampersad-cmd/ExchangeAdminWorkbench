@@ -32,6 +32,7 @@ A Windows console for Exchange Online and Microsoft 365 administration, for one 
 - 🎭 **Live and Demo mode:** try everything on a fictional company first (changes stick, like a real tenant, and ↺ Reset demo starts it over), then switch to your real tenant in Settings.
 - 🕘 **Saved reports and Compare:** whole-tenant reports are kept (encrypted) with their date, even after closing or updating, and Compare shows what was added, removed or changed since the run before, exportable to Excel.
 - ⭐ **Favorites:** your most-used tools on one page, per account, with suggested starters, headings, drag to reorder, and saved inputs that open ready to run.
+- 💼 **Back up and restore settings:** export your accounts, Favorites and settings (and optionally saved passwords, in a password-protected file, plus saved reports and cases) and import them on another PC or after a reinstall.
 - 🔄 **Check for updates:** one click in Settings finds a newer release on GitHub, downloads it and runs the installer.
 - 🧹 **Reset everything / clean uninstall:** Settings › Reset everything (type RESET) starts over like a fresh install; the uninstaller asks whether to remove all your settings too (No, keep them for a reinstall, is the default). Installing over an existing version only updates the app.
 - 🚀 **Ready when it opens:** a splash screen shows progress while every section is prepared, so nothing hesitates once you start clicking.
